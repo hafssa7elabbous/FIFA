@@ -18,40 +18,9 @@ export default function About() {
         </p>
       </div>
 
-      <section className="about-section">
-        <h2 className="section-title">Fonctionnalités</h2>
-        <div className="feature-grid">
-          <article className="feature">
-            <div className="feature-num">01</div>
-            <h3>Championnats</h3>
-            <p>Créer, modifier et consulter les ligues et leurs statistiques.</p>
-          </article>
-          <article className="feature">
-            <div className="feature-num">02</div>
-            <h3>Clubs</h3>
-            <p>Gérer les équipes, leur logo, leur ville et leur championnat.</p>
-          </article>
-          <article className="feature">
-            <div className="feature-num">03</div>
-            <h3>Joueurs</h3>
-            <p>Suivre l’effectif de chaque club : poste, âge et numéro de maillot.</p>
-          </article>
-          <article className="feature">
-            <div className="feature-num">04</div>
-            <h3>Matchs</h3>
-            <p>Programmer les rencontres et enregistrer scores et buteurs.</p>
-          </article>
-          <article className="feature">
-            <div className="feature-num">05</div>
-            <h3>Authentification</h3>
-            <p>Inscription, connexion et déconnexion des administrateurs.</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="about-section">
-        <h2 className="section-title">Technologies</h2>
-        <ul className="tech-list">
+      <section className="about-section" aria-labelledby="about-tech-title">
+        <h2 id="about-tech-title" className="section-title">Technologies</h2>
+        <ul className="about-tech-chips">
           <li>React 18</li>
           <li>Redux</li>
           <li>Redux Thunk</li>
@@ -60,23 +29,48 @@ export default function About() {
         </ul>
       </section>
 
-      <section className="about-section">
-        <h2 className="section-title">Le projet</h2>
-        <div className="card">
-          <dl className="team-list">
-            <dt>Réalisé par</dt>
-            <dd>Taha</dd>
-            <dt>Formatrice</dt>
-            <dd>Hafsa Mhand Ouammi</dd>
-            <dt>Filière</dt>
-            <dd>DEVOWFS, 2ème année</dd>
-            <dt>Module</dt>
-            <dd>M204, Développer en FrontEnd</dd>
-            <dt>Établissement</dt>
-            <dd>OFPPT, ISMO Tétouan</dd>
-          </dl>
-        </div>
+      <section className="about-section" aria-labelledby="about-features-title">
+        <h2 id="about-features-title" className="section-title">Fonctionnalités</h2>
+        <ol className="about-timeline">
+          <li className="about-timeline-item">
+            <span className="about-timeline-num" aria-hidden="true">01</span>
+            <div className="about-timeline-content">
+              <h3>Championnats</h3>
+              <p>Créer, modifier et consulter les ligues et leurs statistiques.</p>
+            </div>
+          </li>
+          <li className="about-timeline-item">
+            <span className="about-timeline-num" aria-hidden="true">02</span>
+            <div className="about-timeline-content">
+              <h3>Clubs</h3>
+              <p>Gérer les équipes, leur logo, leur ville et leur championnat.</p>
+            </div>
+          </li>
+          <li className="about-timeline-item">
+            <span className="about-timeline-num" aria-hidden="true">03</span>
+            <div className="about-timeline-content">
+              <h3>Joueurs</h3>
+              <p>Suivre l’effectif de chaque club : poste, âge et numéro de maillot.</p>
+            </div>
+          </li>
+          <li className="about-timeline-item">
+            <span className="about-timeline-num" aria-hidden="true">04</span>
+            <div className="about-timeline-content">
+              <h3>Matchs</h3>
+              <p>Programmer les rencontres et enregistrer scores et buteurs.</p>
+            </div>
+          </li>
+          <li className="about-timeline-item">
+            <span className="about-timeline-num" aria-hidden="true">05</span>
+            <div className="about-timeline-content">
+              <h3>Authentification</h3>
+              <p>Inscription, connexion et déconnexion des administrateurs.</p>
+            </div>
+          </li>
+        </ol>
       </section>
+
+
     </main>
   );
 }

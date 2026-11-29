@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <div>
+        <div className="footer-brand-block">
           <div className="footer-brand">
             <svg className="footer-logo" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -18,8 +18,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className="footer-col" aria-label="Pages du site">
-          <h2 className="footer-title">Navigation</h2>
+        <nav className="footer-nav" aria-label="Pages du site">
           <ul className="footer-links">
             <li><Link to="/">Accueil</Link></li>
             <li><Link to="/leagues">Championnats</Link></li>
@@ -29,16 +28,14 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div className="footer-col">
-          <h2 className="footer-title">Projet</h2>
+        <div className="footer-meta">
           <p>
             Module M204, Développer en FrontEnd<br />
             OFPPT, année 2026/2027
           </p>
+          <p className="footer-copy">© 2026 FIFA Manager. TP9 réalisé avec React et Redux.</p>
         </div>
       </div>
-
-      <div className="footer-bottom">© 2026 FIFA Manager. TP9 réalisé avec React et Redux.</div>
     </footer>
   );
 }
