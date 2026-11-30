@@ -1,70 +1,142 @@
-# Getting Started with Create React App
+# FIFA Manager
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application web de gestion pour une fédération de football.  
+Elle permet de centraliser la gestion des championnats, clubs, joueurs et matchs, avec authentification des administrateurs.
 
-## Available Scripts
+## Fonctionnalités
 
-In the project directory, you can run:
+- **Authentification** : inscription, connexion et déconnexion.
+- **Championnats** : consulter, ajouter, modifier et afficher les détails.
+- **Clubs** : gérer les équipes, logos, villes et championnats.
+- **Joueurs** : gérer l’effectif, poste, âge, numéro et club.
+- **Matchs** : programmer les rencontres, enregistrer scores/statuts et consulter les détails.
+- **Pages** : Accueil, À propos, et page 404.
 
-### `npm start`
+## Technologies
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 19
+- Redux + Redux Thunk
+- React Router DOM v6
+- CSS (styles par domaine + variables globales)
+- Create React App (`react-scripts`)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Structure du projet
 
-### `npm test`
+```text
+FIFA/
+├── public/
+│   ├── favicon.ico
+│   ├── index.html
+│   ├── logo192.png
+│   ├── logo512.png
+│   ├── manifest.json
+│   └── robots.txt
+├── src/
+│   ├── App.jsx
+│   ├── index.js
+│   ├── Components/
+│   │   ├── auth/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Logout.jsx
+│   │   │   └── Register.jsx
+│   │   ├── clubs/
+│   │   │   ├── AjouterClub.jsx
+│   │   │   ├── ClubDetails.jsx
+│   │   │   ├── Clubs.jsx
+│   │   │   └── ModifierClub.jsx
+│   │   ├── common/
+│   │   │   ├── Footer.jsx
+│   │   │   ├── ListToolbar.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   ├── NavBar.jsx
+│   │   │   ├── PlayerAvatar.jsx
+│   │   │   └── sortUtils.js
+│   │   ├── leagues/
+│   │   │   ├── AjouterLeague.jsx
+│   │   │   ├── LeagueDetails.jsx
+│   │   │   ├── Leagues.jsx
+│   │   │   └── ModifierLeague.jsx
+│   │   ├── matches/
+│   │   │   ├── AjouterMatch.jsx
+│   │   │   ├── MatchCard.jsx
+│   │   │   ├── MatchDetails.jsx
+│   │   │   ├── Matchs.jsx
+│   │   │   └── ModifierMatch.jsx
+│   │   └── players/
+│   │       ├── AjouterPlayer.jsx
+│   │       ├── ModifierPlayer.jsx
+│   │       ├── PlayerDetails.jsx
+│   │       └── Players.jsx
+│   ├── Pages/
+│   │   ├── About.jsx
+│   │   ├── Home.jsx
+│   │   └── NotFound.jsx
+│   ├── Redux/
+│   │   ├── ActionsCreator.js
+│   │   ├── ActionsTypes.js
+│   │   ├── RootReducer.js
+│   │   ├── store.js
+│   │   ├── Middleware/
+│   │   │   └── loggerMiddleware.jsx
+│   │   └── Reducers/
+│   │       ├── authReducer.js
+│   │       ├── clubsReducer.js
+│   │       ├── leagueReducer.js
+│   │       ├── matchReducer.js
+│   │       └── playersReducer.js
+│   └── styles/
+│       ├── auth.css
+│       ├── common.css
+│       ├── global.css
+│       └── home.css
+├── package.json
+└── README.md
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+1. Cloner le dépôt :
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone <url-du-repo>
+cd FIFA
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Installer les dépendances :
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+```
 
-### `npm run eject`
+3. Lancer l’application en développement :
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+L’application sera disponible sur [http://localhost:3000](http://localhost:3000).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Scripts disponibles
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- `npm start` : lance le serveur de développement.
+- `npm run build` : génère la version de production dans `build/`.
+- `npm test` : lance les tests en mode watch.
+- `npm run eject` : éjecte la configuration Create React App (irréversible).
 
-## Learn More
+## Captures d’écran
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+> Ajoute tes captures dans un dossier `screenshots/` à la racine du projet, puis remplace les chemins ci-dessous.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Page | Aperçu |
+|------|--------|
+| Connexion | ![Connexion](screenshots/login.png) |
+| Accueil | ![Accueil](screenshots/home.png) |
+| Championnats | ![Championnats](screenshots/leagues.png) |
+| Clubs | ![Clubs](screenshots/clubs.png) |
+| Joueurs | ![Joueurs](screenshots/players.png) |
+| Matchs | ![Matchs](screenshots/matches.png) |
+| À propos | ![À propos](screenshots/about.png) |
 
-### Code Splitting
+## Auteur
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Projet réalisé dans le cadre du module **M204 – Développer en FrontEnd** (OFPPT).
